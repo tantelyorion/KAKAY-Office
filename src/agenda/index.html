@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+<title>Sans titre — Ka Agenda</title>
+<link rel="stylesheet" href="../core/theme.css" />
+<link rel="stylesheet" href="agenda.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="tabbar">
+    <button class="tabbar__home" id="btn-home" title="Accueil KAKAY Office">
+      <img class="k-logo-badge" src="../core/assets/logo.svg" alt="KAKAY Office" width="22" height="22" />
+    </button>
+    <div class="tabbar__doc-name">
+      <input id="doc-title" value="Mon agenda" spellcheck="false" />
+      <span id="dirty-dot" class="dirty-dot" title="Modifications non enregistrées"></span>
+    </div>
+    <div class="tabbar__actions">
+      <button class="icon-btn primary" id="btn-save" title="Enregistrer (Ctrl+S)"><i data-icon="save" data-icon-size="16"></i></button>
+      <button class="icon-btn" id="btn-theme" title="Mode sombre"><i id="theme-icon" data-icon="moon" data-icon-size="16"></i></button>
+    </div>
+  </div>
+
+  <div class="ribbon">
+    <div class="group">
+      <div class="group__row">
+        <button class="btn btn--icon" id="nav-prev" title="Mois précédent"><i data-icon="chevron-left" data-icon-size="14"></i></button>
+        <span id="month-label" class="month-label">—</span>
+        <button class="btn btn--icon" id="nav-next" title="Mois suivant"><i data-icon="chevron-right" data-icon-size="14"></i></button>
+      </div>
+      <div class="group__label">Navigation</div>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <div class="group__row">
+        <button class="btn" id="btn-today"><i data-icon="today-dot" data-icon-size="14"></i> Aujourd'hui</button>
+        <button class="btn btn--accent" id="btn-new-event"><i data-icon="plus" data-icon-size="14"></i> Nouvel événement</button>
+      </div>
+      <div class="group__label">Actions</div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="calendar-pane">
+      <div class="weekday-row" id="weekday-row"></div>
+      <div class="month-grid" id="month-grid"></div>
+    </div>
+    <aside class="day-panel" id="day-panel">
+      <div class="day-panel__head">
+        <span id="day-panel-title">—</span>
+        <button class="btn btn--icon" id="day-panel-add" title="Ajouter un événement ce jour"><i data-icon="plus" data-icon-size="14"></i></button>
+      </div>
+      <div class="day-panel__list" id="day-panel-list"></div>
+    </aside>
+  </div>
+
+  <div class="statusbar">
+    <span id="event-count">0 événement</span>
+    <span class="spacer"></span>
+    <span id="save-state">Enregistré</span>
+  </div>
+
+  <!-- Formulaire d'événement -->
+  <div class="modal-backdrop" id="event-modal" hidden>
+    <div class="modal">
+      <div class="modal__head">
+        <span id="modal-title">Nouvel événement</span>
+        <button class="icon-btn" id="modal-close"><i data-icon="xmark" data-icon-size="14"></i></button>
+      </div>
+      <div class="modal__body">
+        <label class="field">
+          <span>Titre</span>
+          <input type="text" id="ev-title" placeholder="Ex. Réunion d'équipe" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="ev-date" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field field--sm">
+            <span>Heure de début</span>
+            <input type="time" id="ev-start" />
+          </label>
+          <label class="field field--sm">
+            <span>Heure de fin</span>
+            <input type="time" id="ev-end" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field field--sm">
+            <span>Couleur</span>
+            <div class="color-swatches" id="color-swatches"></div>
+          </label>
+        </div>
+        <label class="field">
+          <span>Notes</span>
+          <textarea id="ev-notes" rows="3" placeholder="Détails, lieu, participants…"></textarea>
+        </label>
+      </div>
+      <div class="modal__foot">
+        <button class="btn" id="ev-delete" hidden><i data-icon="trash" data-icon-size="13"></i> Supprimer</button>
+        <span class="spacer"></span>
+        <button class="btn" id="ev-cancel">Annuler</button>
+        <button class="btn btn--accent" id="ev-save">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../core/icons.js"></script>
+<script src="../core/vendor/jszip.min.js"></script>
+<script src="../core/core-engine.js"></script>
+<script src="agenda.js"></script>
+</body>
+</html>

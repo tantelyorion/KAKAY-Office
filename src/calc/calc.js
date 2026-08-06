@@ -787,6 +787,7 @@
     localStorage.removeItem(autosaveKey());
   }
   document.getElementById('btn-save').addEventListener('click', () => saveWorkbook());
+  document.getElementById('btn-export').addEventListener('click', () => window.print());
 
   async function loadFromPath(filePath) {
     currentFilePath = filePath;

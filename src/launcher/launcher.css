@@ -51,6 +51,8 @@ html.dark .launcher__side { background: #000000; border-right: 1px solid var(--k
 .app-tile__icon--calc { background: var(--k-accent-2); }
 .app-tile__icon--math { background: #7C5CFC; }
 .app-tile__icon--slider { background: #F4738A; }
+.app-tile__icon--pdf { background: #E0245E; }
+.app-tile__icon--agenda { background: #17BF63; }
 .app-tile__label { font-size: 13.5px; font-weight: 600; }
 .app-tile__desc { font-size: 11px; color: rgba(255,255,255,.55); }
 
@@ -117,6 +119,8 @@ html.dark .launcher__side { background: #000000; border-right: 1px solid var(--k
 .quickstart__icon--calc { background: var(--k-accent-2); }
 .quickstart__icon--math { background: #7C5CFC; }
 .quickstart__icon--slider { background: #F4738A; }
+.quickstart__icon--pdf { background: #E0245E; }
+.quickstart__icon--agenda { background: #17BF63; }
 .quickstart__title { font-size: 14px; font-weight: 600; color: var(--k-ink); }
 .quickstart__sub { font-size: 11.5px; color: var(--k-muted); font-family: var(--font-mono); }
 
@@ -136,5 +140,7 @@ html.dark .launcher__side { background: #000000; border-right: 1px solid var(--k
 .recent__item-icon--calc { background: var(--k-accent-2); }
 .recent__item-icon--math { background: #7C5CFC; }
 .recent__item-icon--slider { background: #F4738A; }
+.recent__item-icon--pdf { background: #E0245E; }
+.recent__item-icon--agenda { background: #17BF63; }
 .recent__item-name { font-size: 13.5px; flex: 1; color: var(--k-ink); font-weight: 500; }
 .recent__item-path { font-size: 11px; color: var(--k-muted); }

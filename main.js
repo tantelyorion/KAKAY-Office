@@ -15,7 +15,7 @@ function baseWindowOptions(extra = {}) {
     height: 820,
     minWidth: 860,
     minHeight: 560,
-    backgroundColor: '#FAF7F0',
+    backgroundColor: '#FFFFFF',
     show: false,
     autoHideMenuBar: true,
     webPreferences: {
@@ -77,14 +77,38 @@ function createSliderWindow(filePath) {
   return win;
 }
 
+function createPdfWindow(filePath) {
+  const win = new BrowserWindow(baseWindowOptions());
+  const query = filePath ? `?open=${encodeURIComponent(filePath)}` : '';
+  win.loadFile(path.join(__dirname, 'src/pdf/index.html'), { search: query.replace('?', '') });
+  win.once('ready-to-show', () => win.show());
+  windows.add(win);
+  win.on('closed', () => windows.delete(win));
+  return win;
+}
+
+function createAgendaWindow(filePath) {
+  const win = new BrowserWindow(baseWindowOptions());
+  const query = filePath ? `?open=${encodeURIComponent(filePath)}` : '';
+  win.loadFile(path.join(__dirname, 'src/agenda/index.html'), { search: query.replace('?', '') });
+  win.once('ready-to-show', () => win.show());
+  windows.add(win);
+  win.on('closed', () => windows.delete(win));
+  return win;
+}
+
 function openPathInProperApp(filePath) {
   const ext = path.extname(filePath).toLowerCase();
   const calcExts = ['.kcalc', '.csv', '.tsv', '.xlsx', '.xls', '.ods'];
   const mathExts = ['.kmath'];
   const slideExts = ['.kslide'];
+  const pdfExts = ['.pdf'];
+  const agendaExts = ['.kagenda'];
   if (calcExts.includes(ext)) createCalcWindow(filePath);
   else if (mathExts.includes(ext)) createMathWindow(filePath);
   else if (slideExts.includes(ext)) createSliderWindow(filePath);
+  else if (pdfExts.includes(ext)) createPdfWindow(filePath);
+  else if (agendaExts.includes(ext)) createAgendaWindow(filePath);
   else createWriterWindow(filePath);
 }
 
@@ -99,6 +123,8 @@ function buildMenu() {
         { label: 'Nouveau classeur (Ka Calc)', accelerator: 'CmdOrCtrl+Shift+N', click: () => createCalcWindow() },
         { label: 'Nouvelle feuille de calculs (Ka Math)', click: () => createMathWindow() },
         { label: 'Nouveau diaporama (Ka Slider)', click: () => createSliderWindow() },
+        { label: 'Nouveau document PDF (Ka PDF)', click: () => createPdfWindow() },
+        { label: 'Nouvel agenda (Ka Agenda)', click: () => createAgendaWindow() },
         { type: 'separator' },
         {
           label: 'Ouvrir…',
@@ -107,7 +133,7 @@ function buildMenu() {
             const { canceled, filePaths } = await dialog.showOpenDialog({
               properties: ['openFile'],
               filters: [
-                { name: 'Documents KAKAY', extensions: ['kdoc', 'kcalc', 'kmath', 'kslide'] },
+                { name: 'Documents KAKAY', extensions: ['kdoc', 'kcalc', 'kmath', 'kslide', 'kagenda', 'pdf'] },
                 { name: 'Tous les fichiers', extensions: ['*'] }
               ]
             });
@@ -153,7 +179,7 @@ function buildMenu() {
           click: () => dialog.showMessageBox({
             title: 'KAKAY Office',
             message: 'KAKAY Office ' + app.getVersion(),
-            detail: 'Une suite bureautique moderne, rapide et 100% hors ligne.\nKa Writer • Ka Calc • Ka Math • Ka Slider'
+            detail: 'Une suite bureautique moderne, rapide et 100% hors ligne.\nKa Writer • Ka Calc • Ka Math • Ka Slider • Ka PDF • Ka Agenda'
           })
         }
       ]
@@ -179,6 +205,8 @@ ipcMain.handle('app:open-writer', (_e, filePath) => { createWriterWindow(filePat
 ipcMain.handle('app:open-calc', (_e, filePath) => { createCalcWindow(filePath); });
 ipcMain.handle('app:open-math', (_e, filePath) => { createMathWindow(filePath); });
 ipcMain.handle('app:open-slider', (_e, filePath) => { createSliderWindow(filePath); });
+ipcMain.handle('app:open-pdf', (_e, filePath) => { createPdfWindow(filePath); });
+ipcMain.handle('app:open-agenda', (_e, filePath) => { createAgendaWindow(filePath); });
 ipcMain.handle('app:open-launcher', () => { createLauncherWindow(); });
 ipcMain.handle('app:get-version', () => app.getVersion());
 ipcMain.handle('app:open-external', (_e, url) => shell.openExternal(url));

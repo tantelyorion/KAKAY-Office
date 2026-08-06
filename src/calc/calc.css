@@ -144,3 +144,10 @@ table.grid.protected .cell { cursor: not-allowed; }
 html.dark .restore-banner { background: var(--k-paper-raised); border: 1px solid var(--k-line); }
 .restore-banner .btn { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff; }
 .restore-banner .btn:hover { background: rgba(255,255,255,0.2); }
+
+/* ---------- Impression / export PDF : n'imprimer que la grille ---------- */
+@media print {
+  .tabbar, .ribbon, .formulabar, .sheettabs, .statusbar, .restore-banner, .popover, .chart-layer .sheet-chart__head { display: none !important; }
+  .grid-scroll { overflow: visible !important; height: auto !important; }
+  table.grid thead th, table.grid tbody th { position: static !important; }
+}

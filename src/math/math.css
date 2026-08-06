@@ -82,3 +82,10 @@ html.dark .workspace { background: #000000; }
 html.dark .restore-banner { background: var(--k-paper-raised); border: 1px solid var(--k-line); }
 .restore-banner .btn { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff; }
 .restore-banner .btn:hover { background: rgba(255,255,255,0.2); }
+
+/* ---------- Impression / export PDF : n'imprimer que le document ---------- */
+@media print {
+  .tabbar, .ribbon, .statusbar, .restore-banner, .popover { display: none !important; }
+  .workspace, .canvas-scroll { overflow: visible !important; height: auto !important; padding: 0 !important; display: block !important; }
+  .page { box-shadow: none !important; transform: none !important; margin: 0 auto !important; }
+}

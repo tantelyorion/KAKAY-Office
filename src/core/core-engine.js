@@ -226,6 +226,26 @@
       return { langue: 'fr', ratio: '16:9' };
     },
 
+    /** Construit un fichier .kagenda (Uint8Array) à partir des événements Ka Agenda */
+    async buildKAgenda({ events, metadata }) {
+      const zip = new JSZip();
+      zip.file('events.json', JSON.stringify(events ?? [], null, 2));
+      zip.file('metadata.json', JSON.stringify(metadata ?? this._emptyMetadata(), null, 2));
+      return zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
+    },
+    async readKAgenda(bytes) {
+      const zip = await JSZip.loadAsync(bytes);
+      const readJson = async (name, fallback) => {
+        const file = zip.file(name);
+        if (!file) return fallback;
+        try { return JSON.parse(await file.async('string')); } catch { return fallback; }
+      };
+      return {
+        events: await readJson('events.json', []),
+        metadata: await readJson('metadata.json', this._emptyMetadata())
+      };
+    },
+
     /** Convertit un CSV en tableau de tableaux */
     parseCSV(text, delimiter = ',') {
       const rows = [];

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'self' blob:;">
+<title>Sans titre — Ka PDF</title>
+<link rel="stylesheet" href="../core/theme.css" />
+<link rel="stylesheet" href="pdf.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="tabbar">
+    <button class="tabbar__home" id="btn-home" title="Accueil KAKAY Office">
+      <img class="k-logo-badge" src="../core/assets/logo.svg" alt="KAKAY Office" width="22" height="22" />
+    </button>
+    <div class="tabbar__doc-name">
+      <input id="doc-title" value="Sans titre" spellcheck="false" />
+      <span id="dirty-dot" class="dirty-dot" title="Modifications non enregistrées"></span>
+    </div>
+    <div class="tabbar__actions">
+      <button class="icon-btn primary" id="btn-save" title="Enregistrer (Ctrl+S)"><i data-icon="save" data-icon-size="16"></i></button>
+      <button class="icon-btn" id="btn-theme" title="Mode sombre"><i id="theme-icon" data-icon="moon" data-icon-size="16"></i></button>
+    </div>
+  </div>
+
+  <div class="ribbon">
+    <div class="group">
+      <div class="group__row">
+        <button class="btn" id="btn-open"><i data-icon="folder-open" data-icon-size="14"></i> Ouvrir</button>
+        <button class="btn" id="btn-new"><i data-icon="file-plus" data-icon-size="14"></i> Nouveau</button>
+        <button class="btn" id="btn-save-as"><i data-icon="save" data-icon-size="14"></i> Enregistrer sous</button>
+      </div>
+      <div class="group__label">Fichier</div>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <div class="group__row">
+        <button class="btn btn--icon" id="page-add" title="Insérer une page vierge"><i data-icon="file-plus" data-icon-size="14"></i></button>
+        <button class="btn btn--icon" id="page-rotate-left" title="Pivoter à gauche"><i data-icon="rotate-left" data-icon-size="14"></i></button>
+        <button class="btn btn--icon" id="page-rotate-right" title="Pivoter à droite"><i data-icon="rotate-right" data-icon-size="14"></i></button>
+        <button class="btn btn--icon" id="page-delete" title="Supprimer la/les page(s) sélectionnée(s)"><i data-icon="trash" data-icon-size="14"></i></button>
+      </div>
+      <div class="group__label">Pages sélectionnées</div>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <div class="group__row">
+        <button class="btn" id="btn-merge"><i data-icon="layers" data-icon-size="14"></i> Fusionner un PDF</button>
+        <button class="btn" id="btn-extract"><i data-icon="file-export" data-icon-size="14"></i> Extraire la sélection</button>
+      </div>
+      <div class="group__label">Assembler</div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <aside class="pages-rail" id="pages-rail">
+      <div class="pages-rail__list" id="pages-rail-list"></div>
+    </aside>
+    <div class="viewer-wrap">
+      <iframe id="pdf-frame" class="pdf-frame" title="Aperçu PDF"></iframe>
+      <div class="viewer-empty" id="viewer-empty">
+        <i data-icon="file-pdf" data-icon-size="40"></i>
+        <p>Aucun document. Ouvrez un PDF ou créez-en un nouveau.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <span id="page-count">0 page</span>
+    <span class="statusbar__sep">·</span>
+    <span id="sel-count">0 sélectionnée(s)</span>
+    <span class="spacer"></span>
+    <span id="save-state">Enregistré</span>
+  </div>
+</div>
+
+<script src="../core/icons.js"></script>
+<script src="../core/vendor/pdf-lib.min.js"></script>
+<script src="../core/core-engine.js"></script>
+<script src="pdf.js"></script>
+</body>
+</html>

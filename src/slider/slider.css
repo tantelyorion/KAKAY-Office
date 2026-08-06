@@ -99,3 +99,12 @@ html.dark .canvas-scroll { background: #000000; }
 html.dark .restore-banner { background: var(--k-paper-raised); border: 1px solid var(--k-line); }
 .restore-banner .btn { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff; }
 .restore-banner .btn:hover { background: rgba(255,255,255,0.2); }
+
+/* ---------- Impression / export PDF : n'imprimer que la diapositive affichée ---------- */
+@media print {
+  .tabbar, .ribbon, .statusbar, .restore-banner, .slides-rail, .present-layer { display: none !important; }
+  .workspace, .canvas-scroll { overflow: visible !important; height: auto !important; padding: 0 !important; display: block !important; }
+  .slide-stage { transform: none !important; }
+  .slide { box-shadow: none !important; margin: 0 auto !important; }
+  .obj-handle { display: none !important; }
+}

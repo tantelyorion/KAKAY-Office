@@ -9,6 +9,8 @@ contextBridge.exposeInMainWorld('kakay', {
   openCalc: (filePath) => ipcRenderer.invoke('app:open-calc', filePath),
   openMath: (filePath) => ipcRenderer.invoke('app:open-math', filePath),
   openSlider: (filePath) => ipcRenderer.invoke('app:open-slider', filePath),
+  openPdf: (filePath) => ipcRenderer.invoke('app:open-pdf', filePath),
+  openAgenda: (filePath) => ipcRenderer.invoke('app:open-agenda', filePath),
   openLauncher: () => ipcRenderer.invoke('app:open-launcher'),
   getVersion: () => ipcRenderer.invoke('app:get-version'),
   openExternal: (url) => ipcRenderer.invoke('app:open-external', url),
