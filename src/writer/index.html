@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
+<title>Sans titre — Ka Writer</title>
+<link rel="stylesheet" href="../core/theme.css" />
+<link rel="stylesheet" href="writer.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- Barre de titre / onglets de ruban -->
+  <div class="tabbar">
+    <button class="tabbar__home" id="btn-home" title="Accueil KAKAY Office">
+      <img class="k-logo-badge" src="../core/assets/logo.svg" alt="KAKAY Office" width="22" height="22" />
+    </button>
+    <div class="tabbar__tabs" role="tablist">
+      <button class="tab active" data-tab="accueil">Accueil</button>
+      <button class="tab" data-tab="insertion">Insertion</button>
+      <button class="tab" data-tab="mise-en-page">Mise en page</button>
+      <button class="tab" data-tab="affichage">Affichage</button>
+    </div>
+    <div class="tabbar__doc-name">
+      <input id="doc-title" value="Sans titre" spellcheck="false" />
+      <span id="dirty-dot" class="dirty-dot" title="Modifications non enregistrées"></span>
+    </div>
+    <div class="tabbar__actions">
+      <button class="icon-btn" id="btn-export" title="Exporter"><i data-icon="file-export" data-icon-size="16"></i></button>
+      <button class="icon-btn primary" id="btn-save" title="Enregistrer (Ctrl+S)"><i data-icon="save" data-icon-size="16"></i></button>
+      <button class="icon-btn" id="btn-theme" title="Mode sombre"><i id="theme-icon" data-icon="moon" data-icon-size="16"></i></button>
+    </div>
+  </div>
+
+  <!-- Ruban -->
+  <div class="ribbon">
+
+    <section class="ribbon-panel" data-panel="accueil">
+      <div class="group">
+        <div class="group__row">
+          <button class="btn btn--icon" data-cmd="undo" title="Annuler (Ctrl+Z)"><i data-icon="undo" data-icon-size="15"></i></button>
+          <button class="btn btn--icon" data-cmd="redo" title="Rétablir (Ctrl+Y)"><i data-icon="redo" data-icon-size="15"></i></button>
+        </div>
+        <div class="group__label">Annulation</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <select id="font-family" class="select select--wide" title="Police">
+            <option value="'Source Serif Pro', Georgia, serif">Source Serif</option>
+            <option value="-apple-system,'Segoe UI',Arial,sans-serif">Interface système</option>
+            <option value="'Segoe UI',Arial,sans-serif">Segoe UI</option>
+            <option value="'JetBrains Mono',Consolas,monospace">JetBrains Mono</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+          </select>
+          <select id="font-size" class="select" title="Taille">
+            <option>10</option><option>11</option><option selected>12</option><option>14</option>
+            <option>16</option><option>18</option><option>24</option><option>32</option><option>48</option>
+          </select>
+        </div>
+        <div class="group__row">
+          <button class="btn btn--icon" data-cmd="bold" title="Gras (Ctrl+B)"><i data-icon="bold" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-cmd="italic" title="Italique (Ctrl+I)"><i data-icon="italic" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-cmd="underline" title="Souligné (Ctrl+U)"><i data-icon="underline" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-cmd="strikeThrough" title="Barré"><i data-icon="strikethrough" data-icon-size="14"></i></button>
+          <label class="color-btn" title="Couleur du texte"><i data-icon="font-case" data-icon-size="14"></i><input type="color" id="text-color" value="#0f1419"/></label>
+          <label class="color-btn" title="Surlignage"><i data-icon="palette" data-icon-size="14"></i><input type="color" id="hl-color" value="#fff2a8"/></label>
+        </div>
+        <div class="group__label">Police</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn btn--icon" data-cmd="justifyLeft" title="Aligner à gauche"><i data-icon="align-left" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-cmd="justifyCenter" title="Centrer"><i data-icon="align-center" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-cmd="justifyRight" title="Aligner à droite"><i data-icon="align-right" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-cmd="justifyFull" title="Justifier"><i data-icon="align-justify" data-icon-size="14"></i></button>
+        </div>
+        <div class="group__row">
+          <button class="btn btn--icon" data-cmd="insertUnorderedList" title="Liste à puces"><i data-icon="list-ul" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-cmd="insertOrderedList" title="Liste numérotée"><i data-icon="list-ol" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-cmd="outdent" title="Diminuer le retrait"><i data-icon="outdent" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-cmd="indent" title="Augmenter le retrait"><i data-icon="indent" data-icon-size="14"></i></button>
+        </div>
+        <div class="group__label">Paragraphe</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <select id="block-style" class="select select--wide" title="Style">
+            <option value="P">Normal</option>
+            <option value="H1">Titre 1</option>
+            <option value="H2">Titre 2</option>
+            <option value="H3">Titre 3</option>
+            <option value="BLOCKQUOTE">Citation</option>
+            <option value="PRE">Code</option>
+          </select>
+          <button class="btn btn--icon" data-cmd="removeFormat" title="Effacer la mise en forme"><i data-icon="remove-format" data-icon-size="14"></i></button>
+        </div>
+        <div class="group__label">Styles</div>
+      </div>
+    </section>
+
+    <section class="ribbon-panel" data-panel="insertion" hidden>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="ins-table"><i data-icon="table" data-icon-size="14"></i> Tableau</button>
+          <button class="btn" id="ins-image"><i data-icon="image" data-icon-size="14"></i> Image</button>
+          <button class="btn" id="ins-link"><i data-icon="link" data-icon-size="14"></i> Lien</button>
+          <button class="btn" id="ins-shape"><i data-icon="shape-square" data-icon-size="14"></i> Formes</button>
+        </div>
+        <div class="group__label">Objets</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="ins-pagebreak"><i data-icon="page-break" data-icon-size="14"></i> Saut de page</button>
+          <button class="btn" id="ins-toc"><i data-icon="table-of-contents" data-icon-size="14"></i> Table des matières</button>
+          <button class="btn" id="ins-footnote"><i data-icon="footnote" data-icon-size="14"></i> Note de bas de page</button>
+        </div>
+        <div class="group__label">Document</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="ins-hr"><i data-icon="minus" data-icon-size="14"></i> Ligne</button>
+          <button class="btn" id="ins-symbol"><i data-icon="omega" data-icon-size="14"></i> Symbole</button>
+        </div>
+        <div class="group__label">Divers</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="ins-export-pdf" title="Impression système, choisir « Enregistrer en PDF »"><i data-icon="file-pdf" data-icon-size="14"></i> PDF</button>
+          <button class="btn" id="ins-export-html"><i data-icon="file-export" data-icon-size="14"></i> HTML</button>
+          <button class="btn" id="ins-export-text"><i data-icon="file-export" data-icon-size="14"></i> Texte / Markdown</button>
+        </div>
+        <div class="group__label">Exporter</div>
+      </div>
+    </section>
+
+    <section class="ribbon-panel" data-panel="mise-en-page" hidden>
+      <div class="group">
+        <div class="group__row">
+          <select id="paper-size" class="select">
+            <option value="A4">A4</option>
+            <option value="Letter">Letter</option>
+            <option value="A5">A5</option>
+          </select>
+          <select id="paper-orientation" class="select">
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Paysage</option>
+          </select>
+        </div>
+        <div class="group__label">Papier</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <select id="margins-preset" class="select select--wide">
+            <option value="normal">Marges normales (2,5 cm)</option>
+            <option value="narrow">Marges étroites (1,25 cm)</option>
+            <option value="wide">Marges larges (3,8 cm)</option>
+          </select>
+        </div>
+        <div class="group__label">Marges</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <label class="checkbox"><input type="checkbox" id="show-header"/> En-tête</label>
+          <label class="checkbox"><input type="checkbox" id="show-footer"/> Pied de page</label>
+          <label class="checkbox"><input type="checkbox" id="show-pagenum"/> Numéros de page</label>
+        </div>
+        <div class="group__label">En-têtes &amp; pieds de page</div>
+      </div>
+    </section>
+
+    <section class="ribbon-panel" data-panel="affichage" hidden>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn btn--icon" id="zoom-out" title="Zoom arrière"><i data-icon="magnifying-glass-minus" data-icon-size="14"></i></button>
+          <span id="zoom-value" class="zoom-value">100%</span>
+          <button class="btn btn--icon" id="zoom-in" title="Zoom avant"><i data-icon="magnifying-glass-plus" data-icon-size="14"></i></button>
+        </div>
+        <div class="group__label">Zoom</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <label class="checkbox"><input type="checkbox" id="toggle-ruler" checked/> Règle</label>
+          <label class="checkbox"><input type="checkbox" id="toggle-formatting"/> Marques ¶</label>
+        </div>
+        <div class="group__label">Affichage</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="btn-fullscreen"><i data-icon="expand" data-icon-size="14"></i> Plein écran</button>
+        </div>
+        <div class="group__label">Fenêtre</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="findbar" id="findbar" hidden>
+    <input id="find-input" placeholder="Rechercher…" />
+    <input id="replace-input" placeholder="Remplacer par…" />
+    <button class="btn btn--icon" id="find-prev" title="Précédent"><i data-icon="chevron-up" data-icon-size="13"></i></button>
+    <button class="btn btn--icon" id="find-next" title="Suivant"><i data-icon="chevron-down" data-icon-size="13"></i></button>
+    <button class="btn" id="replace-one">Remplacer</button>
+    <button class="btn" id="replace-all">Tout remplacer</button>
+    <span id="find-count" class="find-count"></span>
+    <button class="icon-btn" id="find-close" title="Fermer"><i data-icon="xmark" data-icon-size="14"></i></button>
+  </div>
+
+  <!-- Zone de travail -->
+  <div class="workspace">
+    <div class="ruler" id="ruler"></div>
+    <div class="canvas-scroll" id="canvas-scroll">
+      <div class="page" id="page" style="width:210mm;min-height:297mm;">
+        <div class="page__header" id="page-header" contenteditable="true" hidden></div>
+        <div class="page__body" id="editor" contenteditable="true" spellcheck="true"></div>
+        <div class="page__footnotes" id="footnotes" hidden></div>
+        <div class="page__footer" id="page-footer" contenteditable="true" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre d'état -->
+  <div class="statusbar">
+    <span id="word-count">0 mot</span>
+    <span class="statusbar__sep">·</span>
+    <span id="char-count">0 caractère</span>
+    <span class="statusbar__sep">·</span>
+    <span id="page-count">1 page</span>
+    <span class="spacer"></span>
+    <span id="save-state">Enregistré</span>
+    <span class="statusbar__sep">·</span>
+    <button class="linklike" id="btn-find">Rechercher</button>
+  </div>
+</div>
+
+<script src="../core/icons.js"></script>
+<script src="../core/vendor/jszip.min.js"></script>
+<script src="../core/core-engine.js"></script>
+<script src="writer.js"></script>
+</body>
+</html>

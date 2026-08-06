@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+<title>KAKAY Office</title>
+<link rel="stylesheet" href="../core/theme.css" />
+<link rel="stylesheet" href="launcher.css" />
+</head>
+<body>
+  <div class="launcher">
+    <aside class="launcher__side">
+      <div class="brand">
+        <img class="brand__mark" src="../core/assets/logo.svg" alt="KAKAY Office" width="40" height="40" />
+        <div>
+          <div class="brand__name">KAKAY <strong>Office</strong></div>
+          <div class="brand__tagline">100&nbsp;% hors ligne, du premier au dernier octet</div>
+        </div>
+      </div>
+
+      <nav class="launcher__apps">
+        <button class="app-tile" data-app="writer">
+          <span class="app-tile__icon app-tile__icon--writer" aria-hidden="true"><i data-icon="file-word" data-icon-size="18"></i></span>
+          <span class="app-tile__label">Ka Writer</span>
+          <span class="app-tile__desc">Traitement de texte</span>
+        </button>
+        <button class="app-tile" data-app="calc">
+          <span class="app-tile__icon app-tile__icon--calc" aria-hidden="true"><i data-icon="table-cells" data-icon-size="18"></i></span>
+          <span class="app-tile__label">Ka Calc</span>
+          <span class="app-tile__desc">Tableur</span>
+        </button>
+        <button class="app-tile" data-app="math">
+          <span class="app-tile__icon app-tile__icon--math" aria-hidden="true"><i data-icon="sigma" data-icon-size="18"></i></span>
+          <span class="app-tile__label">Ka Math</span>
+          <span class="app-tile__desc">Équations</span>
+        </button>
+        <button class="app-tile" data-app="slider">
+          <span class="app-tile__icon app-tile__icon--slider" aria-hidden="true"><i data-icon="presentation" data-icon-size="18"></i></span>
+          <span class="app-tile__label">Ka Slider</span>
+          <span class="app-tile__desc">Diaporama</span>
+        </button>
+      </nav>
+
+      <div class="launcher__side-footer">
+        <button id="theme-toggle" class="ghost-btn" title="Basculer le mode sombre">
+          <i id="theme-icon" data-icon="moon" data-icon-size="14"></i> <span id="theme-label">Mode sombre</span>
+        </button>
+        <div class="version" id="version-tag">v0.1.0</div>
+      </div>
+    </aside>
+
+    <main class="launcher__main">
+      <header class="launcher__header">
+        <div>
+          <h1>Bienvenue dans KAKAY Office</h1>
+          <p>Créez un nouveau document, ou reprenez un fichier récent. Tout reste sur votre machine.</p>
+        </div>
+        <div class="launcher__open">
+          <button id="open-file-btn" class="primary-btn"><i data-icon="folder-open" data-icon-size="15"></i> Ouvrir un fichier…</button>
+        </div>
+      </header>
+
+      <section class="quickstart">
+        <button class="quickstart__card" data-new="writer">
+          <span class="quickstart__icon quickstart__icon--writer"><i data-icon="file-word" data-icon-size="19"></i></span>
+          <span class="quickstart__title">Document vierge</span>
+          <span class="quickstart__sub">Ka Writer · .kdoc</span>
+        </button>
+        <button class="quickstart__card" data-new="calc">
+          <span class="quickstart__icon quickstart__icon--calc"><i data-icon="table-cells" data-icon-size="19"></i></span>
+          <span class="quickstart__title">Classeur vierge</span>
+          <span class="quickstart__sub">Ka Calc · .kcalc</span>
+        </button>
+        <button class="quickstart__card" data-new="math">
+          <span class="quickstart__icon quickstart__icon--math"><i data-icon="sigma" data-icon-size="19"></i></span>
+          <span class="quickstart__title">Feuille d'équations</span>
+          <span class="quickstart__sub">Ka Math · .kmath</span>
+        </button>
+        <button class="quickstart__card" data-new="slider">
+          <span class="quickstart__icon quickstart__icon--slider"><i data-icon="presentation" data-icon-size="19"></i></span>
+          <span class="quickstart__title">Diaporama vierge</span>
+          <span class="quickstart__sub">Ka Slider · .kslide</span>
+        </button>
+      </section>
+
+      <section class="recent">
+        <div class="recent__head">
+          <h2>Récents</h2>
+        </div>
+        <ul id="recent-list" class="recent__list">
+          <li class="recent__empty">Aucun document récent pour l'instant — les fichiers que vous ouvrez ou enregistrez apparaîtront ici.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="../core/icons.js"></script>
+  <script src="../core/core-engine.js"></script>
+  <script src="launcher.js"></script>
+</body>
+</html>

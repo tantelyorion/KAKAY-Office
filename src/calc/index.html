@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+<title>Classeur1 — Ka Calc</title>
+<link rel="stylesheet" href="../core/theme.css" />
+<link rel="stylesheet" href="calc.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="tabbar">
+    <button class="tabbar__home" id="btn-home" title="Accueil KAKAY Office">
+      <img class="k-logo-badge" src="../core/assets/logo.svg" alt="KAKAY Office" width="22" height="22" />
+    </button>
+    <div class="tabbar__tabs" role="tablist">
+      <button class="tab active" data-tab="accueil">Accueil</button>
+      <button class="tab" data-tab="insertion">Insertion</button>
+      <button class="tab" data-tab="donnees">Données</button>
+      <button class="tab" data-tab="affichage">Affichage</button>
+    </div>
+    <div class="tabbar__doc-name">
+      <input id="doc-title" value="Classeur1" spellcheck="false" />
+      <span id="dirty-dot" class="dirty-dot" title="Modifications non enregistrées"></span>
+    </div>
+    <div class="tabbar__actions">
+      <button class="icon-btn primary" id="btn-save" title="Enregistrer (Ctrl+S)"><i data-icon="save" data-icon-size="16"></i></button>
+      <button class="icon-btn" id="btn-theme" title="Mode sombre"><i id="theme-icon" data-icon="moon" data-icon-size="16"></i></button>
+    </div>
+  </div>
+
+  <div class="ribbon">
+    <section class="ribbon-panel" data-panel="accueil">
+      <div class="group">
+        <div class="group__row">
+          <button class="btn btn--icon" id="btn-undo" title="Annuler (Ctrl+Z)"><i data-icon="undo" data-icon-size="15"></i></button>
+          <button class="btn btn--icon" id="btn-redo" title="Rétablir (Ctrl+Y)"><i data-icon="redo" data-icon-size="15"></i></button>
+        </div>
+        <div class="group__label">Annulation</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn btn--icon" data-style="bold" title="Gras"><i data-icon="bold" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-style="italic" title="Italique"><i data-icon="italic" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-style="underline" title="Souligné"><i data-icon="underline" data-icon-size="14"></i></button>
+          <label class="color-btn" title="Couleur du texte"><i data-icon="font-case" data-icon-size="14"></i><input type="color" id="cell-color" value="#0f1419"/></label>
+          <label class="color-btn" title="Couleur de remplissage"><i data-icon="palette" data-icon-size="14"></i><input type="color" id="cell-bg" value="#e8f5fe"/></label>
+        </div>
+        <div class="group__row">
+          <button class="btn btn--icon" data-align="left" title="Aligner à gauche"><i data-icon="align-left" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-align="center" title="Centrer"><i data-icon="align-center" data-icon-size="14"></i></button>
+          <button class="btn btn--icon" data-align="right" title="Aligner à droite"><i data-icon="align-right" data-icon-size="14"></i></button>
+        </div>
+        <div class="group__label">Police &amp; alignement</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <select id="num-format" class="select select--wide" title="Format des nombres">
+            <option value="general">Standard</option>
+            <option value="number">Nombre (1 234,50)</option>
+            <option value="currency">Monétaire (1 234,50 Ar)</option>
+            <option value="percent">Pourcentage (12,3 %)</option>
+            <option value="date">Date</option>
+          </select>
+        </div>
+        <div class="group__row">
+          <button class="btn" id="merge-cells" title="Fusionner les cellules sélectionnées"><i data-icon="object-group" data-icon-size="14"></i> Fusionner</button>
+        </div>
+        <div class="group__label">Nombres &amp; cellules</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="clear-format"><i data-icon="eraser" data-icon-size="14"></i> Effacer la mise en forme</button>
+        </div>
+        <div class="group__row">
+          <button class="btn" id="protect-sheet"><i data-icon="lock" data-icon-size="14"></i> Protéger la feuille</button>
+        </div>
+        <div class="group__label">Outils</div>
+      </div>
+    </section>
+
+    <section class="ribbon-panel" data-panel="insertion" hidden>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="add-rows"><i data-icon="table-rows" data-icon-size="14"></i> +10 lignes</button>
+          <button class="btn" id="add-cols"><i data-icon="table-columns" data-icon-size="14"></i> +5 colonnes</button>
+        </div>
+        <div class="group__label">Grille</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="ins-chart"><i data-icon="chart-column" data-icon-size="14"></i> Graphique en barres</button>
+          <button class="btn" id="ins-linechart"><i data-icon="chart-line" data-icon-size="14"></i> Graphique linéaire</button>
+        </div>
+        <div class="group__label">Graphiques</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <select id="fn-picker" class="select select--wide" title="Insérer une fonction"></select>
+          <button class="btn" id="fn-insert"><i data-icon="function" data-icon-size="14"></i> Insérer</button>
+        </div>
+        <div class="group__label">Fonctions (35+)</div>
+      </div>
+    </section>
+
+    <section class="ribbon-panel" data-panel="donnees" hidden>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="sort-asc"><i data-icon="sort-up" data-icon-size="14"></i> Trier A→Z</button>
+          <button class="btn" id="sort-desc"><i data-icon="sort-down" data-icon-size="14"></i> Trier Z→A</button>
+        </div>
+        <div class="group__label">Trier</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="cond-format"><i data-icon="palette" data-icon-size="14"></i> Mise en forme conditionnelle</button>
+        </div>
+        <div class="group__label">Analyse</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn" id="import-csv"><i data-icon="download" data-icon-size="14"></i> Importer CSV</button>
+          <button class="btn" id="export-csv"><i data-icon="upload" data-icon-size="14"></i> Exporter CSV</button>
+        </div>
+        <div class="group__label">Échanges</div>
+      </div>
+    </section>
+
+    <section class="ribbon-panel" data-panel="affichage" hidden>
+      <div class="group">
+        <div class="group__row">
+          <button class="btn btn--icon" id="zoom-out" title="Zoom arrière"><i data-icon="magnifying-glass-minus" data-icon-size="14"></i></button>
+          <span id="zoom-value" class="zoom-value">100%</span>
+          <button class="btn btn--icon" id="zoom-in" title="Zoom avant"><i data-icon="magnifying-glass-plus" data-icon-size="14"></i></button>
+        </div>
+        <div class="group__label">Zoom</div>
+      </div>
+      <div class="divider"></div>
+      <div class="group">
+        <div class="group__row">
+          <label class="checkbox"><input type="checkbox" id="toggle-gridlines" checked/> Quadrillage</label>
+          <label class="checkbox"><input type="checkbox" id="toggle-headers" checked/> En-têtes L/C</label>
+        </div>
+        <div class="group__label">Affichage</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Barre de formule -->
+  <div class="formulabar">
+    <span id="cell-ref" class="cell-ref">A1</span>
+    <span class="fx">ƒx</span>
+    <input id="formula-input" spellcheck="false" autocomplete="off" />
+  </div>
+
+  <!-- Grille -->
+  <div class="grid-scroll" id="grid-scroll">
+    <table id="grid" class="grid"></table>
+    <div class="chart-layer" id="chart-layer"></div>
+  </div>
+
+  <!-- Onglets de feuilles -->
+  <div class="sheettabs" id="sheettabs">
+    <button class="icon-btn" id="add-sheet" title="Ajouter une feuille"><i data-icon="plus" data-icon-size="14"></i></button>
+    <div class="sheettabs__list" id="sheettabs-list"></div>
+  </div>
+
+  <div class="statusbar">
+    <span id="sel-summary">A1</span>
+    <span class="spacer"></span>
+    <span id="save-state">Enregistré</span>
+  </div>
+</div>
+
+<script src="../core/icons.js"></script>
+<script src="../core/vendor/jszip.min.js"></script>
+<script src="../core/core-engine.js"></script>
+<script src="formula-engine.js"></script>
+<script src="calc.js"></script>
+</body>
+</html>

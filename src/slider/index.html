@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
+<title>Sans titre — Ka Slider</title>
+<link rel="stylesheet" href="../core/theme.css" />
+<link rel="stylesheet" href="slider.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="tabbar">
+    <button class="tabbar__home" id="btn-home" title="Accueil KAKAY Office">
+      <img class="k-logo-badge" src="../core/assets/logo.svg" alt="KAKAY Office" width="22" height="22" />
+    </button>
+    <div class="tabbar__doc-name">
+      <input id="doc-title" value="Sans titre" spellcheck="false" />
+      <span id="dirty-dot" class="dirty-dot" title="Modifications non enregistrées"></span>
+    </div>
+    <div class="tabbar__actions">
+      <button class="icon-btn" id="btn-present" title="Présenter (F5)"><i data-icon="play" data-icon-size="16"></i></button>
+      <button class="icon-btn" id="btn-export" title="Exporter en PDF"><i data-icon="file-pdf" data-icon-size="16"></i></button>
+      <button class="icon-btn primary" id="btn-save" title="Enregistrer (Ctrl+S)"><i data-icon="save" data-icon-size="16"></i></button>
+      <button class="icon-btn" id="btn-theme" title="Mode sombre"><i id="theme-icon" data-icon="moon" data-icon-size="16"></i></button>
+    </div>
+  </div>
+
+  <div class="ribbon">
+    <div class="group">
+      <div class="group__row">
+        <button class="btn" id="add-slide"><i data-icon="plus" data-icon-size="14"></i> Diapositive</button>
+        <button class="btn" id="dup-slide"><i data-icon="copy" data-icon-size="14"></i> Dupliquer</button>
+        <button class="btn" id="del-slide"><i data-icon="trash" data-icon-size="14"></i> Supprimer</button>
+      </div>
+      <div class="group__label">Diapositives</div>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <div class="group__row">
+        <button class="btn" id="add-text"><i data-icon="text-box" data-icon-size="14"></i> Texte</button>
+        <button class="btn" id="add-image"><i data-icon="image" data-icon-size="14"></i> Image</button>
+        <button class="btn" id="add-shape"><i data-icon="shape-square" data-icon-size="14"></i> Formes</button>
+      </div>
+      <div class="group__label">Insérer</div>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <div class="group__row">
+        <label class="color-btn" title="Couleur de fond de la diapositive"><i data-icon="palette" data-icon-size="14"></i><input type="color" id="slide-bg" value="#ffffff"/></label>
+        <button class="btn btn--icon" id="bring-front" title="Mettre au premier plan"><i data-icon="layers" data-icon-size="14"></i></button>
+        <button class="btn btn--icon" id="obj-delete" title="Supprimer l'objet sélectionné"><i data-icon="trash" data-icon-size="14"></i></button>
+      </div>
+      <div class="group__label">Mise en forme</div>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <div class="group__row">
+        <button class="btn btn--icon" id="zoom-out" title="Zoom arrière"><i data-icon="magnifying-glass-minus" data-icon-size="14"></i></button>
+        <span id="zoom-value" class="zoom-value">100%</span>
+        <button class="btn btn--icon" id="zoom-in" title="Zoom avant"><i data-icon="magnifying-glass-plus" data-icon-size="14"></i></button>
+      </div>
+      <div class="group__label">Zoom</div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <aside class="slides-rail" id="slides-rail">
+      <div class="slides-rail__list" id="slides-rail-list"></div>
+    </aside>
+    <div class="canvas-scroll" id="canvas-scroll">
+      <div class="slide-stage" id="slide-stage">
+        <div class="slide" id="slide" style="width:960px;height:540px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <span id="slide-pos">Diapositive 1 / 1</span>
+    <span class="spacer"></span>
+    <span id="save-state">Enregistré</span>
+  </div>
+
+  <!-- Mode présentation -->
+  <div class="present-layer" id="present-layer" hidden>
+    <div class="present-slide" id="present-slide"></div>
+    <button class="present-exit" id="present-exit" title="Quitter (Échap)"><i data-icon="xmark" data-icon-size="18"></i></button>
+    <div class="present-nav">
+      <button class="icon-btn" id="present-prev"><i data-icon="chevron-left" data-icon-size="18"></i></button>
+      <span id="present-pos">1 / 1</span>
+      <button class="icon-btn" id="present-next"><i data-icon="chevron-right" data-icon-size="18"></i></button>
+    </div>
+  </div>
+</div>
+
+<script src="../core/icons.js"></script>
+<script src="../core/vendor/jszip.min.js"></script>
+<script src="../core/core-engine.js"></script>
+<script src="slider.js"></script>
+</body>
+</html>

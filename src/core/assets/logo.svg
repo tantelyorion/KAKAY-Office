@@ -1,0 +1,13 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KAKAY Office">
+  <defs>
+    <linearGradient id="kBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3FB6FF"/>
+      <stop offset="1" stop-color="#1D9BF0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="62" fill="url(#kBlue)"/>
+  <path d="M92 66h26v52.5L166 66h32l-56.5 60L200 190h-32l-45-52.5V190H97l-.5-.4c1.7-2 2.5-4.7 2.5-7.9V66Z" fill="#ffffff" fill-opacity="0" />
+  <!-- Lettre K, dessinée à la main, angles doux -->
+  <path d="M78 62c7.7 0 14 6.3 14 14v27.8l38.6-37.9c2.7-2.6 6.2-4 9.9-4h18.7c3.4 0 5.2 4.1 2.8 6.6L120 111l45.9 55.6c2.3 2.7.3 6.8-3.2 6.8h-19.4c-3.6 0-7-1.5-9.4-4.2L92 128.6V180c0 7.7-6.3 14-14 14s-14-6.3-14-14V76c0-7.7 6.3-14 14-14Z" fill="#ffffff"/>
+  <circle cx="182" cy="76" r="11" fill="#ffffff" fill-opacity=".9"/>
+</svg>

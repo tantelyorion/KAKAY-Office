@@ -1,0 +1,113 @@
+/* theme.css — Jetons visuels partagés par toutes les applications KAKAY Office.
+   Palette "KAKAY Blue" : Bleu Twitter (#1D9BF0) + Blanc en mode clair,
+   Noir + Bleu Twitter en mode sombre — identité simple, nette, reconnaissable. */
+
+:root {
+  /* Couleurs — mode clair (Bleu Twitter + Blanc) */
+  --k-paper: #FFFFFF;
+  --k-paper-raised: #FFFFFF;
+  --k-surface: #F7F9FA;
+  --k-ink: #0F1419;
+  --k-ink-soft: #536471;
+  --k-muted: #6E7A82;
+  --k-line: #E1E8ED;
+  --k-line-strong: #CFD9DE;
+  --k-accent: #1D9BF0;
+  --k-accent-strong: #1A8CD8;
+  --k-accent-soft: #E8F5FE;
+  --k-accent-2: #0C7ABF;
+  --k-accent-2-soft: #E1F2FC;
+  --k-danger: #E0245E;
+  --k-focus: #1D9BF0;
+  --k-selection: rgba(29, 155, 240, 0.18);
+  --k-shadow: 0 6px 20px rgba(15, 20, 25, 0.08);
+  --k-shadow-lg: 0 16px 40px rgba(15, 20, 25, 0.16);
+
+  /* Typographie — piles système uniquement (100 % hors ligne, pas de police distante) */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif;
+  --font-body: 'Source Serif Pro', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Rayon / rythme */
+  --k-radius-sm: 6px;
+  --k-radius: 10px;
+  --k-radius-lg: 16px;
+  --k-ribbon-h: 96px;
+  --k-tabbar-h: 40px;
+  --k-transition: 140ms cubic-bezier(.4,0,.2,1);
+}
+
+html.dark {
+  /* Mode sombre : Noir + Bleu Twitter */
+  --k-paper: #000000;
+  --k-paper-raised: #16181C;
+  --k-surface: #1C1F23;
+  --k-ink: #E7E9EA;
+  --k-ink-soft: #B0B7BE;
+  --k-muted: #71767B;
+  --k-line: #2F3336;
+  --k-line-strong: #3E4144;
+  --k-accent: #1D9BF0;
+  --k-accent-strong: #4DB5F5;
+  --k-accent-soft: #0F2E3F;
+  --k-accent-2: #4DB5F5;
+  --k-accent-2-soft: #0F2E3F;
+  --k-danger: #F4536A;
+  --k-focus: #4DB5F5;
+  --k-selection: rgba(29, 155, 240, 0.3);
+  --k-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --k-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+  background: #000000;
+}
+
+html.dark body {
+  background: #000000;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-ui);
+  color: var(--k-ink);
+  background: var(--k-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--k-selection); }
+
+button { font-family: inherit; }
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--k-line-strong);
+  border-radius: 8px;
+  border: 3px solid var(--k-paper);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--k-muted); }
+
+a { color: var(--k-accent); }
+html.dark a { color: var(--k-accent-strong); }
+
+/* Focus visible cohérent dans toute la suite */
+:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icônes (voir icons.js) */
+.k-icon { display: block; }
+.k-icon-host { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+
+/* Logo de la suite */
+.k-logo { display: block; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

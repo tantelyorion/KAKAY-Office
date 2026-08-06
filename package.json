@@ -1,0 +1,41 @@
+{
+  "name": "kakay-office",
+  "version": "0.1.0",
+  "description": "KAKAY Office — suite bureautique moderne, rapide et 100% hors ligne (Ka Writer + Ka Calc)",
+  "main": "main.js",
+  "author": "KAKAY Office",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/test-formula-and-file-engine.js",
+    "test:integration": "electron tests/test-integration.js",
+    "postinstall": "electron-builder install-app-deps || true"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "mg.kakay.office",
+    "productName": "KAKAY Office",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Office"
+    }
+  }
+}

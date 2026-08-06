@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
+<title>Sans titre — Ka Math</title>
+<link rel="stylesheet" href="../core/theme.css" />
+<link rel="stylesheet" href="math.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="tabbar">
+    <button class="tabbar__home" id="btn-home" title="Accueil KAKAY Office">
+      <img class="k-logo-badge" src="../core/assets/logo.svg" alt="KAKAY Office" width="22" height="22" />
+    </button>
+    <div class="tabbar__doc-name">
+      <input id="doc-title" value="Sans titre" spellcheck="false" />
+      <span id="dirty-dot" class="dirty-dot" title="Modifications non enregistrées"></span>
+    </div>
+    <div class="tabbar__actions">
+      <button class="icon-btn" id="btn-export" title="Exporter en PDF"><i data-icon="file-pdf" data-icon-size="16"></i></button>
+      <button class="icon-btn primary" id="btn-save" title="Enregistrer (Ctrl+S)"><i data-icon="save" data-icon-size="16"></i></button>
+      <button class="icon-btn" id="btn-theme" title="Mode sombre"><i id="theme-icon" data-icon="moon" data-icon-size="16"></i></button>
+    </div>
+  </div>
+
+  <div class="ribbon">
+    <div class="group">
+      <div class="group__row">
+        <button class="btn" id="new-eq"><i data-icon="plus" data-icon-size="14"></i> Nouvelle équation</button>
+      </div>
+      <div class="group__label">Document</div>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <div class="group__row">
+        <button class="btn btn--icon" data-tpl="frac" title="Fraction">a/b</button>
+        <button class="btn btn--icon" data-tpl="sup" title="Exposant">x²</button>
+        <button class="btn btn--icon" data-tpl="sub" title="Indice">xₙ</button>
+        <button class="btn btn--icon" data-tpl="sqrt" title="Racine carrée">√</button>
+        <button class="btn btn--icon" data-tpl="nroot" title="Racine n-ième">ⁿ√</button>
+      </div>
+      <div class="group__row">
+        <button class="btn btn--icon" data-tpl="sum" title="Somme (Σ)">Σ</button>
+        <button class="btn btn--icon" data-tpl="prod" title="Produit (Π)">Π</button>
+        <button class="btn btn--icon" data-tpl="int" title="Intégrale">∫</button>
+        <button class="btn btn--icon" data-tpl="lim" title="Limite">lim</button>
+        <button class="btn" id="ins-matrix" title="Matrice"><i data-icon="matrix" data-icon-size="14"></i> Matrice</button>
+      </div>
+      <div class="group__label">Structures</div>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <div class="group__row">
+        <button class="btn" id="btn-symbols"><i data-icon="sigma" data-icon-size="14"></i> Symboles &amp; grec</button>
+      </div>
+      <div class="group__label">Insertion</div>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <div class="group__row">
+        <button class="btn btn--icon" id="zoom-out" title="Zoom arrière"><i data-icon="magnifying-glass-minus" data-icon-size="14"></i></button>
+        <span id="zoom-value" class="zoom-value">100%</span>
+        <button class="btn btn--icon" id="zoom-in" title="Zoom avant"><i data-icon="magnifying-glass-plus" data-icon-size="14"></i></button>
+      </div>
+      <div class="group__label">Zoom</div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="canvas-scroll" id="canvas-scroll">
+      <div class="page" id="page">
+        <div class="math-canvas" id="math-canvas" contenteditable="true" spellcheck="false"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <span id="eq-count">0 équation</span>
+    <span class="spacer"></span>
+    <span id="save-state">Enregistré</span>
+  </div>
+</div>
+
+<script src="../core/icons.js"></script>
+<script src="../core/vendor/jszip.min.js"></script>
+<script src="../core/core-engine.js"></script>
+<script src="math.js"></script>
+</body>
+</html>
